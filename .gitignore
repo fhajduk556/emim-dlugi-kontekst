@@ -1,0 +1,5 @@
+.env
+sources/code_A
+sources/code_B
+datasets/**/*.txt
+__pycache__/
