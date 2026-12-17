@@ -76,5 +76,5 @@ Przy domyślnym `--n 5` jest 20 promptów na dataset i długość (4 zadania × 
 - Pytanie nie powtarza słów z ostatniego faktu, więc samo dopasowanie tekstu nie wystarczy.
 - Fakty bywają zapisane „od końca” („B learned the craft from A”), więc model musi odwrócić relację.
 - W kodzie trzeba wykonać obliczenia po drodze, a w `agg` zsumować trzy wartości.
-- Wabiki (np. to samo imię z innym nazwiskiem, `_legacy` i `_v2` w kodzie) utrudniają odróżnienie właściwego łańcucha od podobnych.
+- [Wabiki](docs/examples.md#wabiki) mają taką samą budowę jak igły (w tekście pierwszy wabik ma to samo imię z innym nazwiskiem), więc utrudniają odróżnienie właściwego łańcucha od podobnych.
  
