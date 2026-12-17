@@ -81,7 +81,7 @@ def main():
                    help="0.6 zamiast 0: modele rozumujące bywają zapętlane przy zachłannym dekodowaniu")
     p.add_argument("--no-think", action="store_true", help="spróbuj wyłączyć tryb thinking")
     p.add_argument("--context-limit", type=int)
-    p.add_argument("--out", help="plik wynikowy (domyślnie results/<dataset>__<model>.jsonl)")
+    p.add_argument("--out", help="plik wynikowy (domyślnie results/<dataset>__<model>.jsonl, z końcówką __nothink przy --no-think)")
     args = p.parse_args()
 
     load_dotenv(find_dotenv(usecwd=True))  # .env z katalogu, z którego uruchamiasz skrypt
@@ -93,7 +93,8 @@ def main():
                     api_key=key, timeout=1800, max_retries=0)
 
     ds = Path(args.dataset)
-    out_path = Path(args.out or f"results/{ds.name}__{args.model}.jsonl")
+    suffix = "__nothink" if args.no_think else ""
+    out_path = Path(args.out or f"results/{ds.name}__{args.model}{suffix}.jsonl")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     limit = args.context_limit or MODEL_LIMITS[args.model]
 
@@ -117,6 +118,8 @@ def main():
             if "error" not in r:
                 done[r["id"]] = r
     print(f"{len(items)} zapytań, {len(done)} już gotowych, wyniki: {out_path}")
+    if items and all(m["id"] in done for m in items):
+        print("Wszystko już wykonane w tym pliku wynikowym (pominięto). Żeby powtórzyć, usuń plik albo podaj inny --out.")
 
     with open(out_path, "a", encoding="utf-8") as out:
         for m in items:
